@@ -19,9 +19,14 @@ int main() {
             }
     };
 
-    check("A", {.id = 1, .side = Side::Sell, .price = 101, .quantity = 5}, {}, {{101, 5}});
-    check("B", {.id = 2, .side = Side::Sell, .price = 100, .quantity = 7}, {}, {{100, 7}, {101, 5}});
-    check("C", {.id = 3, .side = Side::Sell, .price = 100, .quantity = 4}, {}, {{100, 11}, {101, 5}});
-    check("D", {.id = 4, .side = Side::Buy, .price = 102, .quantity = 9}, {{2, 4, 100, 7}, {3, 4, 100, 2}}, {{100, 2}, {101, 5}});
-    check("E", {.id = 5, .side = Side::Buy, .price = 102, .quantity = 3}, {{3, 5, 100, 2}, {1, 5, 101, 1}}, {{101, 4}});
+    check("A", {.id = 1, .side = Side::Sell, .price = 101, .quantity = 5},
+         {}, {{101, 5}});
+    check("B", {.id = 2, .side = Side::Sell, .price = 100, .quantity = 7},
+         {}, {{100, 7}, {101, 5}});
+    check("C", {.id = 3, .side = Side::Sell, .price = 100, .quantity = 4},
+         {}, {{100, 11}, {101, 5}});
+    check("D", {.id = 4, .side = Side::Buy, .price = 102, .quantity = 9},
+         {{2, 4, 100, 7}, {3, 4, 100, 2}}, {{100, 2}, {101, 5}});
+    check("E", {.id = 5, .side = Side::Buy, .price = 102, .quantity = 3},
+         {{3, 5, 100, 2}, {1, 5, 101, 1}}, {{101, 4}});
 }
