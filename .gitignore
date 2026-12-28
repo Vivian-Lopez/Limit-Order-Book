@@ -1,3 +1,7 @@
+# Profiling
+depth_benchmark_performance_trace.trace/
+Profiling.entitlements
+
 # Prerequisites
 *.d
 
