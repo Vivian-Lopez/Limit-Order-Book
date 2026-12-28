@@ -8,6 +8,9 @@ add_library(order_book src/order_book.cpp)
 target_include_directories(order_book PUBLIC include)
 target_compile_features(order_book PUBLIC cxx_std_20)
 
+add_executable(depth_benchmark benchmarks/depth_benchmark.cpp)
+target_link_libraries(depth_benchmark PRIVATE order_book)
+
 include(CTest)
 if (BUILD_TESTING)
     add_executable(order_book_test tests/order_book_test.cpp)
