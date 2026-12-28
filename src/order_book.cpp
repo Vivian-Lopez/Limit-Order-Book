@@ -60,6 +60,7 @@ std::vector<DepthLevel> OrderBook::depth(Side side, std::size_t max_levels) cons
 
     auto collect = [&result, max_levels](const auto& levels) {
         for (const auto& [price, price_level] : levels) {
+            result.reserve(std::min(levels.size(), max_levels));
             if (result.size() == max_levels) {
                 break;
             }
